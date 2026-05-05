@@ -297,3 +297,7 @@ if __name__ == "__main__":
         port=port,
         debug=os.environ.get("FLASK_DEBUG") == "1",
     )
+
+@app.route('/googleXXXXXXXX.html')
+def google_verify():
+    return send_from_directory('.', 'googleXXXXXXXX.html')
