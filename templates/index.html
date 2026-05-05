@@ -82,62 +82,17 @@
     to   { opacity: 1; transform: translateY(-50%) scale(1);    filter: blur(0); }
   }
 
-  /* ── PARTICLES CANVAS ── */
-  #particles-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
 
-  /* ── NAV SCROLL ── */
-  nav { transition: background 0.4s ease, padding 0.4s ease; }
-  nav.scrolled {
-    background: rgba(13,11,10,0.97) !important;
-    backdrop-filter: blur(14px);
-    padding-top: 0.7rem !important;
-    padding-bottom: 0.7rem !important;
-    border-bottom: 1px solid rgba(255,45,120,0.1);
-  }
 
-  /* ── GLITCH ── */
-  .hero-title { position: relative; }
-  .hero-title.glitch::before,
-  .hero-title.glitch::after {
-    content: attr(data-text);
-    position: absolute; inset: 0;
-    font-family: inherit; font-size: inherit;
-    font-weight: inherit; line-height: inherit;
-    letter-spacing: inherit; pointer-events: none;
-  }
-  .hero-title.glitch::before {
-    color: #ff2d78;
-    animation: glitch1 0.3s linear;
-    clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%);
-  }
-  .hero-title.glitch::after {
-    color: #c0392b;
-    animation: glitch2 0.3s linear;
-    clip-path: polygon(0 58%, 100% 58%, 100% 75%, 0 75%);
-  }
-  @keyframes glitch1 {
-    0%,100%{transform:translateX(0);opacity:0}
-    30%,70%{transform:translateX(-5px);opacity:1}
-    50%{transform:translateX(5px);opacity:1}
-  }
-  @keyframes glitch2 {
-    0%,100%{transform:translateX(0);opacity:0}
-    30%,70%{transform:translateX(5px);opacity:1}
-    50%{transform:translateX(-5px);opacity:1}
-  }
 
   /* ── SCROLL PROGRESS ── */
   #progress-bar {
     position: fixed; top: 0; left: 0; height: 2px;
     background: linear-gradient(to right, var(--red), var(--neon-pink));
-    z-index: 99999; width: 0%;
+    z-index: 99999; width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
     box-shadow: 0 0 10px rgba(255,45,120,0.7);
-    transition: width 0.08s linear;
   }
 
   /* ── TILT CARDS ── */
@@ -579,15 +534,6 @@
   justify-content: center;
   overflow: hidden;
   padding: 6rem 2rem;
-}
-
-/* Canvas de ruido */
-#noise-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
-  opacity: 0.04;
-  pointer-events: none;
 }
 
 /* Líneas de escaneo tipo CRT */

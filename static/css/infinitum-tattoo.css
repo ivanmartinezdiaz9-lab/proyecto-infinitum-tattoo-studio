@@ -651,14 +651,12 @@ nav.scrolled {
   gap: clamp(3rem, 8vw, 8rem);
   background:
     linear-gradient(90deg,
-      rgba(13,11,10,0.72) 0%,
-      rgba(13,11,10,0.58) 24%,
-      rgba(13,11,10,0.86) 48%,
-      rgba(13,11,10,0.62) 76%,
-      rgba(13,11,10,0.78) 100%
+      rgba(13,11,10,0.68) 0%,
+      rgba(13,11,10,0.42) 30%,
+      rgba(13,11,10,0.52) 70%,
+      rgba(13,11,10,0.68) 100%
     ),
-    url('../img/team-bg-left.jpg') left center / 52% 100% no-repeat,
-    url('../img/team-bg-right.jpg') right center / 52% 100% no-repeat,
+    url('../img/infinitumbackground.jpeg') center center / cover no-repeat,
     var(--almost-black);
 }
 
@@ -928,16 +926,6 @@ footer {
 }
 .footer-social a:hover { color: var(--neon-pink); }
 
-/* ---- PARTICLES CANVAS ----
-   Optimización: capa composite separada, pointer-events none. */
-#particles-canvas {
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform;
-  transform: translateZ(0);
-}
 
 /* ---- ANIMATIONS ---- */
 @keyframes fadeUp {
@@ -1062,7 +1050,7 @@ footer {
     gap: 3rem;
     background:
       linear-gradient(to bottom, rgba(13,11,10,0.72), rgba(13,11,10,0.93)),
-      url('../img/team-bg-left.jpg') center top / cover no-repeat,
+      url('../img/infinitumbackground.jpeg') center top / cover no-repeat,
       var(--almost-black);
   }
   .team-section::after { inset: 0.85rem; }
