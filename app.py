@@ -298,6 +298,6 @@ if __name__ == "__main__":
         debug=os.environ.get("FLASK_DEBUG") == "1",
     )
 
-@app.route('/googleXXXXXXXX.html')
+@app.route('/google16ff9b68b9f156ba.html')
 def google_verify():
-    return send_from_directory('.', 'googleXXXXXXXX.html')
+    return send_from_directory('.', 'google16ff9b68b9f156ba.html')
