@@ -8,7 +8,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 import gspread
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 from flask_compress import Compress
 from google.oauth2.service_account import Credentials
 
