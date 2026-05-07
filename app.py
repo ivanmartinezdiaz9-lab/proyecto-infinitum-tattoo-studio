@@ -8,7 +8,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 import gspread
-from flask import Flask, jsonify, render_template, request, send_from_directory
+from flask import Flask, jsonify, redirect, render_template, request, send_from_directory
 from flask_compress import Compress
 from google.oauth2.service_account import Credentials
 
@@ -206,6 +206,16 @@ def append_waitlist_row(email: str, instagram: str = "", alias: str = "", origin
         "expires_at": expires_at,
         "already_registered": False,
     }
+
+
+@app.before_request
+def redirect_www():
+    host = request.host
+    if host.startswith("www."):
+        return redirect(
+            request.url.replace("://www.", "://", 1),
+            code=301
+        )
 
 
 @app.after_request
