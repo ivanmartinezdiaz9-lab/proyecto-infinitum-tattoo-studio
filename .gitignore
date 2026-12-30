@@ -1,0 +1,18 @@
+# Python and local test tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+playwright-report/
+test-results/
+# Private configuration and local state
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-*
+waitlist.csv
+credentials.json
+service-account*.json

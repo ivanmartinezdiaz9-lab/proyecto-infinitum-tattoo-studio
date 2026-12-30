@@ -63,3 +63,81 @@ Desarrollado por **Iván Martínez**
 
 Este proyecto forma parte de la construcción de una marca visual sólida, donde el diseño web acompaña el concepto artístico del estudio.
 
+
+## Ejecutar, configurar y probar
+
+La aplicación usa Flask y Google Sheets para la lista de espera de Merch. El
+directorio de trabajo es `proyecto infinitum` (también debe ser el Root
+Directory del servicio de hosting).
+
+```bash
+cd "proyecto infinitum"
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows (PowerShell): .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py
+```
+
+La página local es http://127.0.0.1:5000. En producción usar Gunicorn
+(`gunicorn app:app`, como indica el Procfile).
+
+### Configuración privada
+
+Configurar las siguientes variables en el panel de hosting o exportarlas
+desde la terminal; **no subir credenciales, archivos .env ni datos de clientes
+a GitHub**. Ver `proyecto infinitum/.env.example`.
+
+- `GOOGLE_SHEET_ID`: identificador de la hoja.
+- `GOOGLE_CREDENTIALS_JSON`: JSON completo de la cuenta de servicio. Compartir
+  la hoja con esa cuenta con acceso de edición. La aplicación no necesita
+  credenciales para mostrar el sitio, pero sí para registrar o consultar accesos.
+- `DROP_ID`: identificador del lanzamiento (por defecto
+  `infinitum_merch_drop_001`). Cambiarlo para iniciar un drop independiente.
+- `LEGACY_DROP_ID`: identificador al que pertenecen las filas antiguas sin
+  Drop ID (por defecto, el drop original).
+- `WAITLIST_RATE_LIMIT` y `ACCESS_RATE_LIMIT`: máximos por IP en un minuto
+  (10 y 60 respectivamente).
+- `TRUST_PROXY_HOPS`: número exacto de proxies confiables que agregan la
+  cabecera de IP; por defecto 0. Configurarlo según la infraestructura para
+  obtener límites individuales, sin confiar directamente en cabeceras de clientes.
+- `WAITLIST_STATE_DIR`: directorio local escribible para los locks y límites
+  de frecuencia. Por defecto, el directorio temporal del sistema.
+
+Los registros existentes permanecen en Sheets. Las columnas nuevas se agregan
+sin reordenar las anteriores. Se filtra por drop; las olas para nuevos registros
+tienen cupos de 50, 200 y 250, y las aprobaciones anteriores no se recalculan
+retroactivamente. Los tokens nuevos tienen 128 bits aleatorios; también se
+validan tokens anteriores de 12 caracteres hasta su vencimiento.
+
+**Recuperación de acceso:** el token se entrega una sola vez. Un correo
+repetido no devuelve el token, posición o estado. Quien pierda su código debe
+contactar al estudio; no hay verificación de propiedad del email ni recuperación
+automática hasta integrar un servicio de correo. Los tokens con fecha vencida,
+inválida o ausente no autorizan acceso.
+
+**Infraestructura:** SQLite serializa el registro y comparte los límites entre
+workers del mismo servidor. Mantener una sola instancia de la aplicación
+mientras Sheets sea el almacenamiento principal. Con varias réplicas se necesita
+un mecanismo transaccional compartido; SQLite local no es un lock distribuido.
+Las ediciones manuales de Sheets tampoco participan en ese lock.
+
+### Pruebas de regresión
+
+Desde `proyecto infinitum`, con dependencias instaladas:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Las pruebas usan exclusivamente una hoja simulada y registros ficticios.
+Para probar también la interacción del navegador:
+
+```bash
+pip install -r requirements-dev.txt
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
+
+Estas pruebas levantan la aplicación local y bloquean servicios externos.
+No envían solicitudes reales a Google Sheets, Spotify ni WhatsApp.
