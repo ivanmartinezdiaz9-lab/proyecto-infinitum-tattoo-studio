@@ -1,16 +1,18 @@
-ESTRUCTURA CORRECTA PARA RENDER
+ESTRUCTURA PARA EL HOSTING
 
-Copiar así:
-- app.py en la raíz del proyecto
-- requirements.txt en la raíz
-- Procfile en la raíz
-- templates/index.html dentro de la carpeta templates
+Root Directory: raíz del repositorio (rama master)
+Build command: pip install -r requirements.txt
+Start command: gunicorn app:app
 
-NO borres tu carpeta static. Este ZIP no incluye imágenes/CSS/JS estáticos.
-Si borrás static, la web carga rota visualmente.
+Mantené app.py, requirements.txt, Procfile, templates y static en la estructura
+presente. Las credenciales de Google se configuran como variables de entorno,
+nunca en el repositorio. Ver .env.example y README.md.
 
 Headers recomendados en Google Sheets:
 Fecha | Email | Instagram | Alias | Origen | Token | Estado | Wave | Prioridad | Expira | Drop ID
 
 Para probar origen:
-https://tudominio.com/?ref=instagram
+http://127.0.0.1:5000/?ref=instagram
+
+El sitio conserva una única instancia con coordinación SQLite local. Para más
+instancias se requiere un sistema de almacenamiento transaccional compartido.
